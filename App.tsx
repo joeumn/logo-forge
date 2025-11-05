@@ -400,6 +400,7 @@ const App: React.FC = () => {
   const displayImage = imageForAnimation;
   const logoWizardSteps = 5;
   const animationWizardSteps = 3;
+  const downloadFilename = `${(logoWizardState.name || 'animated-logo').replace(/\s+/g, '_')}.mp4`;
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-200 font-sans p-4 sm:p-6 lg:p-8">
@@ -681,7 +682,22 @@ const App: React.FC = () => {
 
               {activeTab === 'animation' && (
                 isGeneratingVideo ? <div className="text-center"><Spinner className="w-12 h-12 mx-auto mb-4" /><p className="font-semibold text-lg">Animating your logo...</p><p className="text-gray-400 mt-2">{videoStatus}</p></div>
-                : generatedVideoUrl ? <video src={generatedVideoUrl} controls autoPlay loop className={`rounded-lg shadow-2xl w-full ${aspectRatio === '16:9' ? 'aspect-video' : 'aspect-[9/16] max-h-[80vh]'}`}>Your browser does not support the video tag.</video>
+                : generatedVideoUrl ? (
+                  <div className="w-full text-center flex flex-col items-center">
+                    <video src={generatedVideoUrl} controls autoPlay loop className={`rounded-lg shadow-2xl w-full ${aspectRatio === '16:9' ? 'aspect-video' : 'aspect-[9/16] max-h-[80vh]'}`}>Your browser does not support the video tag.</video>
+                    <a
+                      href={generatedVideoUrl}
+                      download={downloadFilename}
+                      className="mt-4 inline-flex items-center gap-2 bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors"
+                      aria-label="Download Video"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                      Download Video
+                    </a>
+                  </div>
+                )
                 : <div className="text-center text-gray-500"><p>Your animation will appear here.</p></div>
               )}
 
