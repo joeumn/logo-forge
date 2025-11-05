@@ -1,0 +1,5 @@
+{
+  "name": "LOGO GEN AND ANIMATE",
+  "description": "An application that designs a logo for your company based on a description and then generates an animated video of the logo using AI.",
+  "requestFramePermissions": []
+}
